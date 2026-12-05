@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WA Gateway</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <!-- 1. Login admin -->
+    <section id="view-login" class="card" hidden>
+      <h1>WA Gateway</h1>
+      <p>Masuk untuk mengelola koneksi WhatsApp.</p>
+      <form id="form-login">
+        <label>Username <input name="username" autocomplete="username" required></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+        <button>Masuk</button>
+      </form>
+    </section>
+
+    <!-- 2. Hubungkan WhatsApp -->
+    <section id="view-connect" class="card" hidden>
+      <h1>Hubungkan WhatsApp</h1>
+      <p id="connect-info">Menyiapkan koneksi...</p>
+      <img id="qr" alt="Kode QR WhatsApp" hidden>
+      <form id="form-pairing">
+        <label>Atau pakai kode pairing <input name="phone" inputmode="tel" placeholder="08123456789" required></label>
+        <button>Minta kode</button>
+      </form>
+      <output id="pairing-code"></output>
+    </section>
+
+    <!-- 3. Dashboard -->
+    <section id="view-dashboard" class="card" hidden>
+      <h1>Terhubung</h1>
+      <p>Nomor: <strong id="wa-user"></strong></p>
+      <form id="form-send">
+        <label>Nomor tujuan <input name="phone" inputmode="tel" placeholder="08123456789" required></label>
+        <label>Pesan <textarea name="message" rows="3" required></textarea></label>
+        <button>Kirim pesan</button>
+      </form>
+      <h2>Pesan masuk</h2>
+      <ul id="messages"></ul>
+      <button id="btn-wa-logout" class="secondary">Putuskan WhatsApp</button>
+    </section>
+
+    <button id="btn-logout" class="secondary" hidden>Keluar</button>
+    <p id="notice" role="status"></p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
